@@ -182,6 +182,10 @@ if not use_sse2.disabled()
     endif
   elif host_machine.cpu_family() == 'x86_64'
     have_sse2 = true
+  elif host_machine.cpu_family() == 'wasm64'
+    # The same code, with SSE2's intrinsics made of WebAssembly's.
+    have_sse2 = true
+    sse2_flags = ['-I' + meson.current_source_dir() / 'pixman' / 'wasm']
   endif
 endif
 

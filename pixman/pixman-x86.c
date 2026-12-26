@@ -43,7 +43,18 @@ typedef enum
     X86_SSSE3			= (1 << 5)
 } cpu_features_t;
 
-#ifdef HAVE_GETISAX
+#if defined (__wasm__)
+
+/* WebAssembly's vectors, which every engine that can run this has.
+ * wasm/emmintrin.h makes SSE2's intrinsics of them.
+ */
+static cpu_features_t
+detect_cpu_features (void)
+{
+    return X86_MMX | X86_SSE | X86_SSE2;
+}
+
+#elif defined (HAVE_GETISAX)
 
 #include <sys/auxv.h>
 
